@@ -1,0 +1,1 @@
+"""TrustBench (see ../../CONTRACT.md)."""

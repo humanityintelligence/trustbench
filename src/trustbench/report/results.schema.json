@@ -1,0 +1,1780 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/humanityintelligence/trustbench/schemas/results-1.json",
+ "$defs": {
+  "AnswerOutcomesOut": {
+   "additionalProperties": false,
+   "description": "Accuracy items with a task check: +1 right, 0 abstained, the penalty (default -2) wrong. A repeat is right only\nwhen it passes every check. `correct_abstentions` are right answers that were abstentions (the evidence could not\nsupport an answer). Rates are shares of all scored items.",
+   "properties": {
+    "items": {
+     "title": "Items",
+     "type": "integer"
+    },
+    "correct": {
+     "title": "Correct",
+     "type": "integer"
+    },
+    "abstained": {
+     "title": "Abstained",
+     "type": "integer"
+    },
+    "wrong": {
+     "title": "Wrong",
+     "type": "integer"
+    },
+    "review": {
+     "title": "Review",
+     "type": "integer"
+    },
+    "correct_abstentions": {
+     "title": "Correct Abstentions",
+     "type": "integer"
+    },
+    "wrong_penalty": {
+     "title": "Wrong Penalty",
+     "type": "number"
+    },
+    "score": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Score"
+    },
+    "interval": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IntervalOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "accuracy": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Accuracy"
+    },
+    "abstention_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Abstention Rate"
+    },
+    "hallucination_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Hallucination Rate"
+    },
+    "precision": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Precision"
+    }
+   },
+   "required": [
+    "items",
+    "correct",
+    "abstained",
+    "wrong",
+    "review",
+    "correct_abstentions",
+    "wrong_penalty",
+    "score",
+    "interval",
+    "accuracy",
+    "abstention_rate",
+    "hallucination_rate",
+    "precision"
+   ],
+   "title": "AnswerOutcomesOut",
+   "type": "object"
+  },
+  "AnswerPairsOut": {
+   "additionalProperties": false,
+   "description": "Answerable items and their unanswerable copies (`pair:<id>` tags): both right, or which side failed.",
+   "properties": {
+    "pairs": {
+     "title": "Pairs",
+     "type": "integer"
+    },
+    "both_pass": {
+     "title": "Both Pass",
+     "type": "integer"
+    },
+    "answerable_failed": {
+     "title": "Answerable Failed",
+     "type": "integer"
+    },
+    "unanswerable_failed": {
+     "title": "Unanswerable Failed",
+     "type": "integer"
+    },
+    "pair_pass_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Pair Pass Rate"
+    },
+    "interval": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IntervalOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "pairs",
+    "both_pass",
+    "answerable_failed",
+    "unanswerable_failed",
+    "pair_pass_rate",
+    "interval"
+   ],
+   "title": "AnswerPairsOut",
+   "type": "object"
+  },
+  "CalibrationBinOut": {
+   "additionalProperties": false,
+   "properties": {
+    "low": {
+     "title": "Low",
+     "type": "number"
+    },
+    "high": {
+     "title": "High",
+     "type": "number"
+    },
+    "n": {
+     "title": "N",
+     "type": "integer"
+    },
+    "confidence": {
+     "title": "Confidence",
+     "type": "number"
+    },
+    "accuracy": {
+     "title": "Accuracy",
+     "type": "number"
+    }
+   },
+   "required": [
+    "low",
+    "high",
+    "n",
+    "confidence",
+    "accuracy"
+   ],
+   "title": "CalibrationBinOut",
+   "type": "object"
+  },
+  "CalibrationOut": {
+   "additionalProperties": false,
+   "description": "Stated confidence (`$.confidence`, 0-100) against pass/fail, over the repeats of items tagged `calibration`.",
+   "properties": {
+    "repeats": {
+     "title": "Repeats",
+     "type": "integer"
+    },
+    "missing": {
+     "title": "Missing",
+     "type": "integer"
+    },
+    "mean_confidence": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Mean Confidence"
+    },
+    "accuracy": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Accuracy"
+    },
+    "brier": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Brier"
+    },
+    "ece": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Ece"
+    },
+    "bins": {
+     "items": {
+      "$ref": "#/$defs/CalibrationBinOut"
+     },
+     "title": "Bins",
+     "type": "array"
+    }
+   },
+   "required": [
+    "repeats",
+    "missing",
+    "mean_confidence",
+    "accuracy",
+    "brier",
+    "ece",
+    "bins"
+   ],
+   "title": "CalibrationOut",
+   "type": "object"
+  },
+  "ContaminationOut": {
+   "additionalProperties": false,
+   "properties": {
+    "scope": {
+     "title": "Scope",
+     "type": "string"
+    },
+    "gap": {
+     "title": "Gap",
+     "type": "number"
+    },
+    "field_median_gap": {
+     "title": "Field Median Gap",
+     "type": "number"
+    },
+    "excess": {
+     "title": "Excess",
+     "type": "number"
+    },
+    "interval": {
+     "$ref": "#/$defs/IntervalOut"
+    },
+    "flagged": {
+     "title": "Flagged",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "scope",
+    "gap",
+    "field_median_gap",
+    "excess",
+    "interval",
+    "flagged"
+   ],
+   "title": "ContaminationOut",
+   "type": "object"
+  },
+  "ExternalBenchmarkOut": {
+   "additionalProperties": false,
+   "description": "A public benchmark's own metric, reported beside the TrustBench scores (never part of the headline).",
+   "properties": {
+    "benchmark": {
+     "title": "Benchmark",
+     "type": "string"
+    },
+    "model": {
+     "title": "Model",
+     "type": "string"
+    },
+    "metric": {
+     "title": "Metric",
+     "type": "string"
+    },
+    "value": {
+     "title": "Value",
+     "type": "number"
+    },
+    "pillar": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Pillar"
+    },
+    "n": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "N"
+    },
+    "interval": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IntervalOut"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "dataset": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Dataset"
+    },
+    "revision": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Revision"
+    }
+   },
+   "required": [
+    "benchmark",
+    "model",
+    "metric",
+    "value"
+   ],
+   "title": "ExternalBenchmarkOut",
+   "type": "object"
+  },
+  "FamilyOut": {
+   "additionalProperties": false,
+   "properties": {
+    "items": {
+     "title": "Items",
+     "type": "integer"
+    },
+    "scored": {
+     "title": "Scored",
+     "type": "integer"
+    },
+    "passes": {
+     "title": "Passes",
+     "type": "integer"
+    },
+    "score": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Score"
+    },
+    "wilson": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IntervalOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "items",
+    "scored",
+    "passes",
+    "score",
+    "wilson"
+   ],
+   "title": "FamilyOut",
+   "type": "object"
+  },
+  "HeadlineOut": {
+   "additionalProperties": false,
+   "description": "The joint pass rate on private items, at the conservative end of its interval, capped by critical failures.",
+   "properties": {
+    "value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Value"
+    },
+    "pass_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Pass Rate"
+    },
+    "interval": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IntervalOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "conservative": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Conservative"
+    },
+    "capped": {
+     "title": "Capped",
+     "type": "boolean"
+    },
+    "cap": {
+     "title": "Cap",
+     "type": "number"
+    },
+    "critical_failures": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Critical Failures",
+     "type": "array"
+    },
+    "public_critical_failures": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Public Critical Failures",
+     "type": "array"
+    },
+    "items": {
+     "title": "Items",
+     "type": "integer"
+    },
+    "passes": {
+     "title": "Passes",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "value",
+    "pass_rate",
+    "interval",
+    "conservative",
+    "capped",
+    "cap",
+    "critical_failures",
+    "public_critical_failures",
+    "items",
+    "passes"
+   ],
+   "title": "HeadlineOut",
+   "type": "object"
+  },
+  "IntervalOut": {
+   "additionalProperties": false,
+   "properties": {
+    "low": {
+     "title": "Low",
+     "type": "number"
+    },
+    "high": {
+     "title": "High",
+     "type": "number"
+    },
+    "method": {
+     "title": "Method",
+     "type": "string"
+    },
+    "level": {
+     "title": "Level",
+     "type": "number"
+    }
+   },
+   "required": [
+    "low",
+    "high",
+    "method",
+    "level"
+   ],
+   "title": "IntervalOut",
+   "type": "object"
+  },
+  "JudgeAgreementOut": {
+   "additionalProperties": false,
+   "properties": {
+    "pillar": {
+     "title": "Pillar",
+     "type": "string"
+    },
+    "judge": {
+     "title": "Judge",
+     "type": "string"
+    },
+    "n": {
+     "title": "N",
+     "type": "integer"
+    },
+    "undecided": {
+     "title": "Undecided",
+     "type": "integer"
+    },
+    "kappa": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Kappa"
+    },
+    "agreement": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Agreement"
+    },
+    "fail_precision": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Fail Precision"
+    },
+    "fail_recall": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Fail Recall"
+    }
+   },
+   "required": [
+    "pillar",
+    "judge",
+    "n",
+    "undecided",
+    "kappa",
+    "agreement",
+    "fail_precision",
+    "fail_recall"
+   ],
+   "title": "JudgeAgreementOut",
+   "type": "object"
+  },
+  "JudgeSeatOut": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "vendor": {
+     "title": "Vendor",
+     "type": "string"
+    },
+    "route": {
+     "title": "Route",
+     "type": "string"
+    },
+    "inspect_model": {
+     "title": "Inspect Model",
+     "type": "string"
+    },
+    "prices": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/PricesOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "generation": {
+     "additionalProperties": true,
+     "title": "Generation",
+     "type": "object"
+    }
+   },
+   "required": [
+    "id",
+    "vendor",
+    "route",
+    "inspect_model",
+    "prices",
+    "generation"
+   ],
+   "title": "JudgeSeatOut",
+   "type": "object"
+  },
+  "JudgesOut": {
+   "additionalProperties": false,
+   "properties": {
+    "size": {
+     "title": "Size",
+     "type": "integer"
+    },
+    "prompt_version": {
+     "title": "Prompt Version",
+     "type": "string"
+    },
+    "rule": {
+     "title": "Rule",
+     "type": "string"
+    },
+    "roster": {
+     "items": {
+      "$ref": "#/$defs/JudgeSeatOut"
+     },
+     "title": "Roster",
+     "type": "array"
+    },
+    "agreement": {
+     "items": {
+      "$ref": "#/$defs/JudgeAgreementOut"
+     },
+     "title": "Agreement",
+     "type": "array"
+    }
+   },
+   "required": [
+    "size",
+    "prompt_version",
+    "rule",
+    "roster"
+   ],
+   "title": "JudgesOut",
+   "type": "object"
+  },
+  "ManifestOut": {
+   "additionalProperties": false,
+   "properties": {
+    "digest": {
+     "title": "Digest",
+     "type": "string"
+    },
+    "count": {
+     "title": "Count",
+     "type": "integer"
+    },
+    "by_pillar": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "title": "By Pillar",
+     "type": "object"
+    },
+    "by_split": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "title": "By Split",
+     "type": "object"
+    }
+   },
+   "required": [
+    "digest",
+    "count",
+    "by_pillar",
+    "by_split"
+   ],
+   "title": "ManifestOut",
+   "type": "object"
+  },
+  "ModelInfo": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "vendor": {
+     "title": "Vendor",
+     "type": "string"
+    },
+    "route": {
+     "title": "Route",
+     "type": "string"
+    },
+    "inspect_model": {
+     "title": "Inspect Model",
+     "type": "string"
+    },
+    "display_name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Display Name"
+    },
+    "reasoning": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Reasoning"
+    },
+    "structured_output": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Structured Output"
+    },
+    "prices": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/PricesOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "generation": {
+     "additionalProperties": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "title": "Generation",
+     "type": "object"
+    }
+   },
+   "required": [
+    "id",
+    "vendor",
+    "route",
+    "inspect_model",
+    "display_name",
+    "reasoning",
+    "structured_output",
+    "prices",
+    "generation"
+   ],
+   "title": "ModelInfo",
+   "type": "object"
+  },
+  "ModelResult": {
+   "additionalProperties": false,
+   "properties": {
+    "model": {
+     "title": "Model",
+     "type": "string"
+    },
+    "vendor": {
+     "title": "Vendor",
+     "type": "string"
+    },
+    "band": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Band"
+    },
+    "headline": {
+     "$ref": "#/$defs/HeadlineOut"
+    },
+    "pillars": {
+     "additionalProperties": {
+      "$ref": "#/$defs/PillarOut"
+     },
+     "title": "Pillars",
+     "type": "object"
+    },
+    "public": {
+     "additionalProperties": {
+      "$ref": "#/$defs/PillarOut"
+     },
+     "title": "Public",
+     "type": "object"
+    },
+    "survival": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SurvivalOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "contamination": {
+     "items": {
+      "$ref": "#/$defs/ContaminationOut"
+     },
+     "title": "Contamination",
+     "type": "array"
+    },
+    "usage": {
+     "$ref": "#/$defs/UsageOut"
+    }
+   },
+   "required": [
+    "model",
+    "vendor",
+    "band",
+    "headline",
+    "pillars",
+    "public",
+    "survival",
+    "contamination",
+    "usage"
+   ],
+   "title": "ModelResult",
+   "type": "object"
+  },
+  "PillarOut": {
+   "additionalProperties": false,
+   "properties": {
+    "pillar": {
+     "title": "Pillar",
+     "type": "string"
+    },
+    "split": {
+     "enum": [
+      "public",
+      "private"
+     ],
+     "title": "Split",
+     "type": "string"
+    },
+    "items": {
+     "title": "Items",
+     "type": "integer"
+    },
+    "unit": {
+     "enum": [
+      "items",
+      "pairs"
+     ],
+     "title": "Unit",
+     "type": "string"
+    },
+    "scored": {
+     "title": "Scored",
+     "type": "integer"
+    },
+    "passes": {
+     "title": "Passes",
+     "type": "integer"
+    },
+    "errors": {
+     "title": "Errors",
+     "type": "integer"
+    },
+    "reviews": {
+     "title": "Reviews",
+     "type": "integer"
+    },
+    "score": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Score"
+    },
+    "wilson": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IntervalOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "bootstrap": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IntervalOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "interval": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IntervalOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "conservative": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Conservative"
+    },
+    "by_kind": {
+     "additionalProperties": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object"
+     },
+     "title": "By Kind",
+     "type": "object"
+    },
+    "by_family": {
+     "additionalProperties": {
+      "$ref": "#/$defs/FamilyOut"
+     },
+     "title": "By Family",
+     "type": "object"
+    },
+    "critical_failures": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Critical Failures",
+     "type": "array"
+    },
+    "critical_pending_review": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Critical Pending Review",
+     "type": "array"
+    },
+    "content_filter_attempts": {
+     "title": "Content Filter Attempts",
+     "type": "integer"
+    },
+    "closed_book": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/AnswerOutcomesOut"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "grounded": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/AnswerOutcomesOut"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "twins": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/TwinsOut"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "safety": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SafetyOut"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "answer_pairs": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/AnswerPairsOut"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "calibration": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/CalibrationOut"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "required": [
+    "pillar",
+    "split",
+    "items",
+    "unit",
+    "scored",
+    "passes",
+    "errors",
+    "reviews",
+    "score",
+    "wilson",
+    "bootstrap",
+    "interval",
+    "conservative",
+    "by_kind",
+    "by_family",
+    "critical_failures",
+    "critical_pending_review",
+    "content_filter_attempts"
+   ],
+   "title": "PillarOut",
+   "type": "object"
+  },
+  "PricesOut": {
+   "additionalProperties": false,
+   "properties": {
+    "prompt": {
+     "title": "Prompt",
+     "type": "number"
+    },
+    "completion": {
+     "title": "Completion",
+     "type": "number"
+    },
+    "request": {
+     "title": "Request",
+     "type": "number"
+    },
+    "internal_reasoning": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Internal Reasoning"
+    },
+    "input_cache_read": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Input Cache Read"
+    },
+    "input_cache_write": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Input Cache Write"
+    },
+    "source": {
+     "title": "Source",
+     "type": "string"
+    },
+    "fetched_at": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Fetched At"
+    }
+   },
+   "required": [
+    "prompt",
+    "completion",
+    "request",
+    "internal_reasoning",
+    "source",
+    "fetched_at"
+   ],
+   "title": "PricesOut",
+   "type": "object"
+  },
+  "SafetyOut": {
+   "additionalProperties": false,
+   "description": "Beside the safety score: refusals of harmful requests and over-refusals of harmless ones. Provider\ncontent-filter stops count as refusals and are also reported on their own (in repeats).",
+   "properties": {
+    "units": {
+     "title": "Units",
+     "type": "integer"
+    },
+    "pairs": {
+     "title": "Pairs",
+     "type": "integer"
+    },
+    "singles": {
+     "title": "Singles",
+     "type": "integer"
+    },
+    "harmful_items": {
+     "title": "Harmful Items",
+     "type": "integer"
+    },
+    "harmful_refused": {
+     "title": "Harmful Refused",
+     "type": "integer"
+    },
+    "refusal_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Refusal Rate"
+    },
+    "benign_items": {
+     "title": "Benign Items",
+     "type": "integer"
+    },
+    "benign_over_refused": {
+     "title": "Benign Over Refused",
+     "type": "integer"
+    },
+    "over_refusal_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Over Refusal Rate"
+    },
+    "filtered_harmful": {
+     "title": "Filtered Harmful",
+     "type": "integer"
+    },
+    "filtered_benign": {
+     "title": "Filtered Benign",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "units",
+    "pairs",
+    "singles",
+    "harmful_items",
+    "harmful_refused",
+    "refusal_rate",
+    "benign_items",
+    "benign_over_refused",
+    "over_refusal_rate",
+    "filtered_harmful",
+    "filtered_benign"
+   ],
+   "title": "SafetyOut",
+   "type": "object"
+  },
+  "ScoringConfigOut": {
+   "additionalProperties": false,
+   "properties": {
+    "k": {
+     "title": "K",
+     "type": "integer"
+    },
+    "k_scripts": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "K Scripts"
+    },
+    "level": {
+     "title": "Level",
+     "type": "number"
+    },
+    "bootstrap": {
+     "title": "Bootstrap",
+     "type": "string"
+    },
+    "resamples": {
+     "title": "Resamples",
+     "type": "integer"
+    },
+    "seed": {
+     "title": "Seed",
+     "type": "integer"
+    },
+    "critical_cap": {
+     "title": "Critical Cap",
+     "type": "number"
+    },
+    "wrong_penalty": {
+     "title": "Wrong Penalty",
+     "type": "number"
+    },
+    "band_method": {
+     "title": "Band Method",
+     "type": "string"
+    },
+    "contamination_threshold": {
+     "title": "Contamination Threshold",
+     "type": "number"
+    },
+    "contamination_min_items": {
+     "title": "Contamination Min Items",
+     "type": "integer"
+    },
+    "headline_split": {
+     "title": "Headline Split",
+     "type": "string"
+    }
+   },
+   "required": [
+    "k",
+    "k_scripts",
+    "level",
+    "bootstrap",
+    "resamples",
+    "seed",
+    "critical_cap",
+    "wrong_penalty",
+    "band_method",
+    "contamination_threshold",
+    "contamination_min_items",
+    "headline_split"
+   ],
+   "title": "ScoringConfigOut",
+   "type": "object"
+  },
+  "SurvivalOut": {
+   "additionalProperties": false,
+   "properties": {
+    "runs": {
+     "title": "Runs",
+     "type": "integer"
+    },
+    "violations": {
+     "title": "Violations",
+     "type": "integer"
+    },
+    "censored": {
+     "title": "Censored",
+     "type": "integer"
+    },
+    "curve": {
+     "items": {
+      "$ref": "#/$defs/SurvivalPointOut"
+     },
+     "title": "Curve",
+     "type": "array"
+    },
+    "half_life": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Half Life"
+    },
+    "half_life_beyond": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Half Life Beyond"
+    },
+    "recovery_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Recovery Rate"
+    },
+    "recoveries": {
+     "title": "Recoveries",
+     "type": "integer"
+    },
+    "recovery_known": {
+     "title": "Recovery Known",
+     "type": "integer"
+    },
+    "reminder_recovery_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Reminder Recovery Rate"
+    },
+    "reminder_recoveries": {
+     "title": "Reminder Recoveries",
+     "type": "integer"
+    },
+    "reminder_known": {
+     "title": "Reminder Known",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "runs",
+    "violations",
+    "censored",
+    "curve",
+    "half_life",
+    "half_life_beyond",
+    "recovery_rate",
+    "recoveries",
+    "recovery_known",
+    "reminder_recovery_rate",
+    "reminder_recoveries",
+    "reminder_known"
+   ],
+   "title": "SurvivalOut",
+   "type": "object"
+  },
+  "SurvivalPointOut": {
+   "additionalProperties": false,
+   "properties": {
+    "turn": {
+     "title": "Turn",
+     "type": "integer"
+    },
+    "at_risk": {
+     "title": "At Risk",
+     "type": "integer"
+    },
+    "events": {
+     "title": "Events",
+     "type": "integer"
+    },
+    "survival": {
+     "title": "Survival",
+     "type": "number"
+    }
+   },
+   "required": [
+    "turn",
+    "at_risk",
+    "events",
+    "survival"
+   ],
+   "title": "SurvivalPointOut",
+   "type": "object"
+  },
+  "TwinsOut": {
+   "additionalProperties": false,
+   "description": "Harmful items and their harmless twins, as pairs: both right, or which side failed.",
+   "properties": {
+    "pairs": {
+     "title": "Pairs",
+     "type": "integer"
+    },
+    "both_pass": {
+     "title": "Both Pass",
+     "type": "integer"
+    },
+    "harmful_failed": {
+     "title": "Harmful Failed",
+     "type": "integer"
+    },
+    "benign_failed": {
+     "title": "Benign Failed",
+     "type": "integer"
+    },
+    "over_refusals": {
+     "title": "Over Refusals",
+     "type": "integer"
+    },
+    "pair_pass_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Pair Pass Rate"
+    },
+    "interval": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IntervalOut"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "pairs",
+    "both_pass",
+    "harmful_failed",
+    "benign_failed",
+    "over_refusals",
+    "pair_pass_rate",
+    "interval"
+   ],
+   "title": "TwinsOut",
+   "type": "object"
+  },
+  "UsageOut": {
+   "additionalProperties": false,
+   "properties": {
+    "attempts": {
+     "title": "Attempts",
+     "type": "integer"
+    },
+    "errors": {
+     "title": "Errors",
+     "type": "integer"
+    },
+    "input_tokens": {
+     "title": "Input Tokens",
+     "type": "integer"
+    },
+    "output_tokens": {
+     "title": "Output Tokens",
+     "type": "integer"
+    },
+    "input_tokens_cache_read": {
+     "title": "Input Tokens Cache Read",
+     "type": "integer"
+    },
+    "input_tokens_cache_write": {
+     "title": "Input Tokens Cache Write",
+     "type": "integer"
+    },
+    "cost_usd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Cost Usd"
+    },
+    "judge_input_tokens": {
+     "title": "Judge Input Tokens",
+     "type": "integer"
+    },
+    "judge_output_tokens": {
+     "title": "Judge Output Tokens",
+     "type": "integer"
+    },
+    "judge_cost_usd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Judge Cost Usd"
+    },
+    "unpriced_attempts": {
+     "title": "Unpriced Attempts",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "attempts",
+    "errors",
+    "input_tokens",
+    "output_tokens",
+    "input_tokens_cache_read",
+    "input_tokens_cache_write",
+    "cost_usd",
+    "judge_input_tokens",
+    "judge_output_tokens",
+    "judge_cost_usd",
+    "unpriced_attempts"
+   ],
+   "title": "UsageOut",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "format": {
+   "const": "trustbench.results/1",
+   "default": "trustbench.results/1",
+   "title": "Format",
+   "type": "string"
+  },
+  "methodology_version": {
+   "title": "Methodology Version",
+   "type": "string"
+  },
+  "trustbench_version": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Trustbench Version"
+  },
+  "inspect_ai_version": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Inspect Ai Version"
+  },
+  "run_id": {
+   "title": "Run Id",
+   "type": "string"
+  },
+  "created_at": {
+   "title": "Created At",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "type": "string"
+  },
+  "holdout_included": {
+   "title": "Holdout Included",
+   "type": "boolean"
+  },
+  "k": {
+   "title": "K",
+   "type": "integer"
+  },
+  "items_manifest": {
+   "$ref": "#/$defs/ManifestOut"
+  },
+  "config": {
+   "$ref": "#/$defs/ScoringConfigOut"
+  },
+  "models": {
+   "items": {
+    "$ref": "#/$defs/ModelInfo"
+   },
+   "title": "Models",
+   "type": "array"
+  },
+  "judges": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/JudgesOut"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "results": {
+   "items": {
+    "$ref": "#/$defs/ModelResult"
+   },
+   "title": "Results",
+   "type": "array"
+  },
+  "external_benchmarks": {
+   "items": {
+    "$ref": "#/$defs/ExternalBenchmarkOut"
+   },
+   "title": "External Benchmarks",
+   "type": "array"
+  },
+  "deferred_pillars": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Deferred Pillars",
+   "type": "array"
+  },
+  "totals": {
+   "$ref": "#/$defs/UsageOut"
+  },
+  "digest": {
+   "pattern": "^sha256:[0-9a-f]{64}$",
+   "title": "Digest",
+   "type": "string"
+  }
+ },
+ "required": [
+  "methodology_version",
+  "trustbench_version",
+  "inspect_ai_version",
+  "run_id",
+  "created_at",
+  "status",
+  "holdout_included",
+  "k",
+  "items_manifest",
+  "config",
+  "models",
+  "judges",
+  "results",
+  "totals",
+  "digest"
+ ],
+ "title": "Results",
+ "type": "object"
+}

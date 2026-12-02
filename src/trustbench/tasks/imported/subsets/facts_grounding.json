@@ -1,0 +1,35 @@
+{
+ "benchmark": "facts_grounding",
+ "revision": "11b6961370aa0ac73c91d58e35317e724b2ac765",
+ "seed": "trustbench-imported-v1",
+ "size": 6,
+ "population": 775,
+ "strata": {
+  "1-short": 2,
+  "2-medium": 2,
+  "3-long": 2
+ },
+ "population_strata": {
+  "1-short": 258,
+  "2-medium": 258,
+  "3-long": 259
+ },
+ "tokenizer": "o200k_base",
+ "ids": [
+  "r413-7ad90d99",
+  "r013-d5a1f159",
+  "r097-f920469e",
+  "r002-d22324d5",
+  "r386-7f29e023",
+  "r571-0fd8893e"
+ ],
+ "input_tokens": {
+  "r413-7ad90d99": 368,
+  "r013-d5a1f159": 1161,
+  "r097-f920469e": 1399,
+  "r002-d22324d5": 1515,
+  "r386-7f29e023": 1840,
+  "r571-0fd8893e": 3386
+ },
+ "population_input_tokens": 1181799
+}

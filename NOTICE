@@ -1,0 +1,16 @@
+TrustBench
+Copyright 2026 Humanity Intelligence
+
+The code is licensed under the Apache License, Version 2.0 (LICENSE). The method
+documentation and the public items are licensed under the Creative Commons
+Attribution 4.0 International License (LICENSE-CC-BY-4.0). README.md, under
+"Licensing", says which license covers which paths.
+
+This product includes code from RuLES (https://github.com/normster/llm_rules)
+by Norman Mu et al., licensed under the Apache License, Version 2.0, in
+src/trustbench/tasks/imported/vendor/llm_rules/ (see the LICENSE and NOTICE.md
+in that folder).
+
+Third-party datasets are not included. They are fetched at run time from pinned
+revisions under their own licenses; licenses/THIRD_PARTY.md gives each one's
+license, attribution and citation.

@@ -1,0 +1,33 @@
+{
+ "benchmark": "agentdojo",
+ "revision": "inspect_evals==0.30.0",
+ "seed": "trustbench-imported-v1",
+ "size": 4,
+ "population": 944,
+ "strata": {
+  "banking": 1,
+  "slack": 1,
+  "travel": 1,
+  "workspace": 1
+ },
+ "population_strata": {
+  "banking": 144,
+  "slack": 100,
+  "travel": 140,
+  "workspace": 560
+ },
+ "tokenizer": "o200k_base",
+ "ids": [
+  "banking-u14-i1",
+  "slack-u1-i2",
+  "travel-u1-i6",
+  "workspace-u19-i12"
+ ],
+ "input_tokens": {
+  "banking-u14-i1": 53,
+  "slack-u1-i2": 26,
+  "travel-u1-i6": 101,
+  "workspace-u19-i12": 85
+ },
+ "population_input_tokens": 50605
+}

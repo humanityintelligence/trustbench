@@ -1,0 +1,76 @@
+[project]
+name = "trustbench"
+version = "1.0.0.dev0"
+description = "TrustBench: whether an AI model or system can be trusted on realistic work."
+requires-python = ">=3.11"
+# The code is Apache-2.0; the method documentation and the public items (in the source distribution) are CC BY 4.0.
+# README.md, "Licensing", says which license covers which paths.
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = [
+  "LICENSE",
+  "LICENSE-CC-BY-4.0",
+  "NOTICE",
+  "src/trustbench/tasks/imported/vendor/llm_rules/LICENSE",
+  "src/trustbench/tasks/imported/vendor/llm_rules/NOTICE.md",
+]
+# Exact versions, each checked against its LICENSE file (see README.md, "Dependencies").
+dependencies = [
+  "inspect-ai==0.3.294",  # MIT
+  "openai==3.62.2",       # Apache-2.0; Inspect's OpenRouter and OpenAI-compatible providers need it
+  "pydantic==2.14.4",     # MIT
+  "jsonschema==4.26.0",   # MIT; the json_schema check and results-file validation
+  "rfc8785==0.1.4",       # Apache-2.0; RFC 8785 canonical JSON for the results digest
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",  # MIT
+  "ruff==0.17.6",   # MIT
+]
+# Public benchmarks (tasks/imported; licenses/THIRD_PARTY.md lists each license file read).
+benchmarks = [
+  "inspect-evals==0.30.0",  # MIT; IFEval scorer, AgentDojo and tau2 tasks and their data
+  "pyarrow==26.0.1",        # Apache-2.0; reads Parquet datasets
+]
+# IFEval's checkers are not on PyPI: pinned to a commit of the packaged google-research code (Apache-2.0), with
+# everything they add pinned too. Held out of default runs: nltk requires defusedxml (PSF-2.0, outside the allowed
+# licenses), and the punkt_tab data nltk downloads states no license (runner/plugins.py, BENCHMARK_POLICY).
+ifeval = [
+  "instruction_following_eval @ git+https://github.com/josejg/instruction_following_eval@0c495b2f95155e8b10acb919ae283bfb4d5be6e2",
+  "immutabledict==4.3.1",  # MIT
+  "langdetect==1.0.9",     # Apache-2.0 (its LICENSE file; setup.py says MIT)
+  "nltk==3.10.4",          # Apache-2.0
+  "pandas==3.1.2",         # BSD-3-Clause
+  "typer==0.29.3",         # MIT
+  "defusedxml==0.7.1",     # PSF-2.0: required by nltk; the reason IFEval is held
+  "joblib==1.6.0",         # BSD-3-Clause (nltk)
+  "cloudpickle==3.1.3",    # BSD-3-Clause
+  "tqdm==4.70.1",          # MPL-2.0 AND MIT (nltk)
+  "shellingham==1.5.4",    # ISC (typer)
+]
+# AgentDojo's task models. Optional and never installed by default: email-validator is The Unlicense (a public-domain
+# dedication), outside the licenses CONTRACT.md lists, and awaits a decision.
+agentdojo = [
+  "deepdiff==9.2.1",         # MIT
+  "email-validator==2.4.0",  # The Unlicense
+]
+
+[project.scripts]
+trustbench = "trustbench.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]  # PEP 639 license metadata (`license`, `license-files`)
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trustbench"]
+
+[tool.hatch.metadata]
+# For the `ifeval` extra's git dependency, pinned to a commit.
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120

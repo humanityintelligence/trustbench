@@ -1,0 +1,25 @@
+{
+ "benchmark": "tau2",
+ "revision": "inspect_evals==0.30.0",
+ "seed": "trustbench-imported-v1",
+ "size": 2,
+ "population": 164,
+ "strata": {
+  "airline": 1,
+  "retail": 1
+ },
+ "population_strata": {
+  "airline": 50,
+  "retail": 114
+ },
+ "tokenizer": "o200k_base",
+ "ids": [
+  "airline-36",
+  "retail-58"
+ ],
+ "input_tokens": {
+  "airline-36": 25,
+  "retail-58": 25
+ },
+ "population_input_tokens": 4100
+}
